@@ -1,0 +1,146 @@
+/* ===== SIMTUMAS - Halaman Mata Kuliah & Tugas =====
+   Dipakai bersama dashboard.css (header, banner, variabel warna).
+   Laptop: > 1024px | Tablet: 641-1024px | Handphone: <= 640px */
+:root{
+  --kartu:#9389c6; --link:#2006ab; --hijau:#16f31d;
+  --kolom:#d9d9d9; --kolom-teks:#111111;
+  --font-judul:'Comfortaa','Poppins',system-ui,sans-serif;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --kartu:#4d4690; --link:#a9b0ff; --kolom:#2b2e46; --kolom-teks:#eceefc;
+  color-scheme:dark;
+}
+
+.halaman{padding-top:36px}
+
+/* ---------- Judul halaman form / sukses ---------- */
+.judul-baris{width:min(969px,100%);margin:0 auto 28px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.judul-kelola{font-family:var(--font-judul);font-weight:500;font-size:2rem;line-height:1.2}
+.link-kembali{color:var(--link);font-weight:500;font-size:1.4rem;text-decoration:none;white-space:nowrap}
+.link-kembali:hover{text-decoration:underline}
+
+/* ---------- Kartu ungu + isian ---------- */
+.kartu-ungu{width:min(969px,100%);margin:0 auto;background:var(--kartu);border-radius:20px;padding:30px 22px 29px;color:#fff}
+.kartu-ungu label{display:block;font-family:var(--font-judul);font-weight:500;font-size:1.55rem;line-height:1.2;margin-bottom:4px}
+.kolom{display:block;width:100%;height:39px;background:var(--kolom);color:var(--kolom-teks);border:0;border-radius:16px;padding:0 16px;font-family:var(--font-body);font-size:1rem;margin-bottom:14px}
+.kolom::placeholder{color:#777}
+.kolom:focus{outline:3px solid #ffb703;outline-offset:2px}
+textarea.kolom{height:157px;padding:12px 16px;resize:vertical;line-height:1.5}
+select.kolom{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:pointer}
+.pilihan{position:relative;margin-bottom:14px}
+.pilihan .kolom{margin-bottom:0}
+.pilihan::after{content:"";position:absolute;right:20px;top:10px;width:9px;height:9px;border-right:2px solid var(--kolom-teks);border-bottom:2px solid var(--kolom-teks);transform:rotate(45deg);pointer-events:none}
+
+.tombol-biru{display:flex;align-items:center;justify-content:center;width:100%;height:41px;background:var(--btn);color:#fff;border:0;font-family:var(--font-body);font-size:1.2rem;text-decoration:none;cursor:pointer;transition:background .15s}
+.tombol-biru:hover{background:var(--btn-hover)}
+.kartu-mk .kolom{margin-bottom:0}
+.kartu-mk .tombol-biru{margin-top:67px}
+
+/* Formulir tugas dua langkah */
+.langkah[hidden]{display:none}
+.langkah .isi{display:flow-root;min-height:379px}
+.langkah .tombol-biru{margin-top:37px}
+
+/* ---------- Halaman sukses ---------- */
+.halaman-sukses .judul-baris{margin-bottom:80px}
+.kartu-sukses{width:min(969px,100%);min-height:275px;margin:0 auto;background:var(--kartu);border-radius:20px;color:#fff;display:flex;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;font-family:var(--font-judul);font-weight:500;font-size:1.7rem;line-height:1.3}
+.ikon-sukses{width:40px;height:40px;flex-shrink:0}
+.aksi-bawah{width:min(969px,100%);margin:80px auto 0;padding:0 22px}
+
+/* Jendela sukses hapus (di atas daftar) */
+.tirai{position:fixed;inset:0;z-index:50;background:rgba(40,40,70,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:grid;place-items:center;padding:16px;overflow:auto}
+.jendela{width:min(1010px,100%);background:var(--bg);border-radius:8px;padding:40px 32px 48px}
+.jendela .kartu-sukses{width:100%}
+.jendela .aksi-bawah{width:100%;margin-top:70px}
+
+/* ---------- Peringatan ---------- */
+.peringatan{width:min(969px,100%);margin:0 auto 20px;padding:12px 16px;border-radius:12px;font-weight:500}
+.halaman-daftar .peringatan{width:100%}
+.peringatan.galat{background:#fde2e0;color:#8a1c14;border:1px solid #f4a9a3}
+:root[data-theme="dark"] .peringatan.galat{background:#4a1f1c;color:#ffd4cf;border-color:#8a3a34}
+.peringatan a{color:inherit;font-weight:700}
+
+/* ---------- Halaman daftar ---------- */
+.daftar-kepala{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}
+.banner-daftar{width:632px;max-width:100%;height:117px;background:var(--banner);display:flex;align-items:center;padding-left:18px}
+.banner-daftar.lebar-tugas{width:576px}
+.banner-daftar h1{font-family:var(--font-head);font-weight:700;font-size:2.4rem;line-height:1.1;color:var(--banner-title)}
+.daftar-kepala .link-kembali{margin-right:48px}
+.info-cari{margin-bottom:12px;color:var(--muted)}
+.info-cari a{color:var(--link);font-weight:600}
+.kosong{padding:24px 0;font-size:1.1rem}
+.kosong a{color:var(--link);font-weight:600}
+
+.tabel-daftar{width:100%;border-collapse:collapse;font-size:1.5rem}
+.tabel-daftar th{font-weight:400;text-align:left;padding:16px 8px}
+.tabel-daftar td{padding:26px 8px;vertical-align:middle}
+.tabel-mk th:nth-child(1){width:34%}
+.tabel-mk th:nth-child(2){width:40%}
+.tabel-tugas th:nth-child(1){width:30%}
+.tabel-tugas th:nth-child(2){width:20%}
+.tabel-tugas th:nth-child(3){width:18%}
+.tabel-tugas th:nth-child(4){width:15%}
+.tabel-tugas{font-size:1.4rem}
+.kol-aksi{text-align:center;white-space:nowrap}
+.link-aksi{color:var(--link);background:none;border:0;padding:0;font:inherit;cursor:pointer;text-decoration:none}
+.link-aksi:hover{text-decoration:underline}
+.pemisah{margin:0 .35em}
+.form-hapus{display:inline}
+.deskripsi-kecil{font-size:.8rem;color:var(--muted);margin-top:4px;line-height:1.4}
+.label-telat{display:block;color:#d92d20;font-weight:600;font-size:.85rem}
+
+/* ---------- Tablet ---------- */
+@media (max-width:1024px){
+  .halaman{padding-top:24px}
+  .judul-kelola{font-size:1.75rem}
+  .link-kembali{font-size:1.2rem}
+  .kartu-ungu label{font-size:1.3rem}
+  .langkah .isi{min-height:0}
+  .langkah .tombol-biru{margin-top:28px}
+  .kartu-mk .tombol-biru{margin-top:48px}
+  .halaman-sukses .judul-baris{margin-bottom:48px}
+  .kartu-sukses{min-height:220px;font-size:1.4rem}
+  .aksi-bawah{margin-top:48px}
+  .banner-daftar{height:96px}
+  .banner-daftar h1{font-size:2rem}
+  .daftar-kepala .link-kembali{margin-right:8px}
+  .tabel-daftar,.tabel-tugas{font-size:1.15rem}
+  .tabel-daftar th{padding:12px 6px}
+  .tabel-daftar td{padding:20px 6px}
+}
+
+/* ---------- Handphone ---------- */
+@media (max-width:640px){
+  .halaman{padding-top:16px}
+  .judul-baris{flex-wrap:wrap;margin-bottom:18px}
+  .judul-kelola{font-size:1.4rem}
+  .link-kembali{font-size:1.1rem}
+  .kartu-ungu{border-radius:16px;padding:20px 14px 20px}
+  .kartu-ungu label{font-size:1.1rem}
+  .kolom{height:44px}
+  textarea.kolom{height:130px}
+  .pilihan::after{top:14px}
+  .tombol-biru{height:48px;font-size:1.05rem}
+  .kartu-mk .tombol-biru,.langkah .tombol-biru{margin-top:24px}
+  .halaman-sukses .judul-baris{margin-bottom:28px}
+  .kartu-sukses{min-height:170px;font-size:1.15rem;flex-wrap:wrap;border-radius:16px}
+  .ikon-sukses{width:34px;height:34px}
+  .aksi-bawah{margin-top:28px;padding:0 14px}
+  .jendela{padding:20px 12px 28px}
+  .jendela .aksi-bawah{margin-top:28px;padding:0}
+
+  .daftar-kepala{flex-wrap:wrap;gap:10px}
+  .banner-daftar,.banner-daftar.lebar-tugas{width:100%;height:72px}
+  .banner-daftar h1{font-size:1.5rem}
+  .daftar-kepala .link-kembali{margin-right:0}
+
+  /* Tabel menjadi kartu per baris */
+  .tabel-daftar thead{position:absolute;left:-9999px}
+  .tabel-daftar,.tabel-daftar tbody,.tabel-daftar tr,.tabel-daftar td{display:block;width:100%}
+  .tabel-daftar,.tabel-tugas{font-size:1rem}
+  .tabel-daftar tr{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 14px;margin-bottom:12px}
+  .tabel-daftar td{display:flex;gap:12px;padding:6px 0;text-align:left}
+  .tabel-daftar td::before{content:attr(data-label);font-weight:600;min-width:92px;flex-shrink:0}
+  .kol-aksi{text-align:left}
+}

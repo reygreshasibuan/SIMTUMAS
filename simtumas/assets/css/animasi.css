@@ -1,0 +1,691 @@
+/* ==========================================================
+   SIMTUMAS - Animasi
+   Dipakai di: login, registrasi, lupa/reset password, dashboard,
+   mata kuliah, tugas, dan hubungkan Telegram.
+
+   Catatan teknis:
+   - Semua animasi masuk memakai "backwards" (bukan "both") agar
+     efek hover/transform bawaan halaman tetap berfungsi setelahnya.
+   - Pengguna yang mengaktifkan "kurangi gerakan" di perangkatnya
+     tidak akan melihat animasi (lihat bagian paling bawah).
+   ========================================================== */
+
+:root {
+    --ease-keluar: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-pantul: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --glow-biru: rgba(32, 6, 171, 0.32);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes naik {
+    from { opacity: 0; transform: translateY(26px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes turun {
+    from { opacity: 0; transform: translateY(-22px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes masukKiri {
+    from { opacity: 0; transform: translateX(-48px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes masukKanan {
+    from { opacity: 0; transform: translateX(48px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes muncul {
+    from { opacity: 0; transform: scale(0.82); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pantul {
+    0%   { opacity: 0; transform: scale(0.5); }
+    60%  { opacity: 1; transform: scale(1.06); }
+    100% { transform: scale(1); }
+}
+
+@keyframes getar {
+    0%, 100% { transform: translateX(0); }
+    15%, 55% { transform: translateX(-7px); }
+    35%, 75% { transform: translateX(7px); }
+    90%      { transform: translateX(-3px); }
+}
+
+@keyframes kilau {
+    from { transform: translateX(-130%); }
+    to   { transform: translateX(130%); }
+}
+
+@keyframes denyut {
+    0%   { box-shadow: 0 0 0 0 rgba(32, 6, 171, 0.45); }
+    70%  { box-shadow: 0 0 0 9px rgba(32, 6, 171, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(32, 6, 171, 0); }
+}
+
+@keyframes cahaya {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(32, 6, 171, 0.0); }
+    50%      { box-shadow: 0 0 22px 2px rgba(32, 6, 171, 0.28); }
+}
+
+@keyframes putarTema {
+    from { transform: rotate(0) scale(1); }
+    50%  { transform: rotate(180deg) scale(0.6); }
+    to   { transform: rotate(360deg) scale(1); }
+}
+
+@keyframes berputar {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes gambarCentang {
+    from { stroke-dashoffset: 16; }
+    to   { stroke-dashoffset: 0; }
+}
+
+@keyframes dropdown {
+    from { opacity: 0; transform: translateY(-8px) scale(0.96); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* ---------- Transisi halaman ---------- */
+body {
+    animation: fadeIn 0.4s ease-out;
+}
+
+body.halaman-keluar {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+/* Perpindahan tema terang/gelap dibuat halus */
+html.ganti-tema,
+html.ganti-tema *,
+html.ganti-tema *::before,
+html.ganti-tema *::after {
+    transition: background-color 0.45s ease, color 0.45s ease,
+        border-color 0.45s ease, fill 0.45s ease !important;
+}
+
+/* ==========================================================
+   HALAMAN AUTENTIKASI (login, registrasi, lupa/reset password)
+   ========================================================== */
+.auth-visual img {
+    animation: masukKiri 0.9s var(--ease-keluar) backwards;
+}
+
+.brand {
+    animation: turun 0.7s var(--ease-keluar) 0.1s backwards;
+}
+
+.page-title {
+    animation: naik 0.6s var(--ease-keluar) 0.2s backwards;
+}
+
+.page-desc {
+    animation: naik 0.6s var(--ease-keluar) 0.28s backwards;
+}
+
+.auth-form > * {
+    animation: naik 0.6s var(--ease-keluar) backwards;
+    animation-delay: calc(0.3s + var(--n, 0) * 0.07s);
+}
+
+.auth-footer,
+.back-link {
+    animation: naik 0.6s var(--ease-keluar) 0.75s backwards;
+}
+
+.alert.error {
+    animation: getar 0.55s ease-in-out 0.1s;
+}
+
+.alert.success {
+    animation: turun 0.55s var(--ease-pantul) backwards;
+}
+
+.auth-form input.is-invalid {
+    animation: getar 0.45s ease-in-out;
+}
+
+/* Kolom isian */
+.auth-form input[type="text"],
+.auth-form input[type="email"],
+.auth-form input[type="password"] {
+    transition: border-color 0.2s ease, background-color 0.2s ease,
+        box-shadow 0.25s ease, transform 0.2s ease;
+}
+
+.auth-form input:focus {
+    transform: translateY(-2px);
+}
+
+/* Tombol utama */
+.btn-primary {
+    position: relative;
+    overflow: hidden;
+    transition: background-color 0.2s ease, transform 0.2s var(--ease-keluar),
+        box-shadow 0.25s ease;
+}
+
+.btn-primary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        105deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.32) 50%,
+        transparent 70%
+    );
+    transform: translateX(-130%);
+    pointer-events: none;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px var(--glow-biru);
+}
+
+.btn-primary:hover::before {
+    animation: kilau 0.8s ease;
+}
+
+.btn-primary:active {
+    transform: translateY(0) scale(0.985);
+    box-shadow: 0 3px 8px var(--glow-biru);
+}
+
+/* Indikator memuat saat tombol ditekan */
+.btn-primary.is-loading::after {
+    content: "";
+    width: 16px;
+    height: 16px;
+    margin-left: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: berputar 0.7s linear infinite;
+}
+
+/* Ikon mata pada kolom password */
+.toggle-password svg {
+    animation: muncul 0.25s var(--ease-pantul);
+}
+
+.toggle-password {
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.toggle-password:hover {
+    background: rgba(31, 6, 172, 0.08);
+}
+
+/* Tautan */
+.forgot-password a,
+.auth-footer a,
+.back-link {
+    transition: color 0.2s ease;
+}
+
+/* ==========================================================
+   DASHBOARD
+   ========================================================== */
+.topbar {
+    animation: turun 0.6s var(--ease-keluar) backwards;
+}
+
+.brand-logo {
+    transition: transform 0.35s var(--ease-pantul);
+}
+
+.topbar .brand:hover .brand-logo {
+    transform: rotate(-8deg) scale(1.1);
+}
+
+.search {
+    transition: box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.icon-btn {
+    transition: background-color 0.2s ease, transform 0.2s var(--ease-keluar);
+}
+
+.icon-btn:hover {
+    transform: scale(1.1);
+}
+
+.icon-telegram svg {
+    transition: transform 0.3s var(--ease-pantul);
+}
+
+.icon-telegram:hover svg {
+    transform: translate(2px, -2px) rotate(-12deg) scale(1.1);
+}
+
+#tombolTema.putar {
+    animation: putarTema 0.55s ease-in-out;
+}
+
+.user-menu[open] .user-dropdown {
+    animation: dropdown 0.22s var(--ease-keluar);
+    transform-origin: top right;
+}
+
+.avatar {
+    transition: transform 0.25s var(--ease-pantul);
+}
+
+.user-menu summary:hover .avatar {
+    transform: scale(1.08);
+}
+
+/* Banner sambutan */
+.banner,
+.banner-daftar {
+    position: relative;
+    overflow: hidden;
+    animation: masukKiri 0.7s var(--ease-keluar) 0.1s backwards;
+}
+
+.banner::after,
+.banner-daftar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        110deg,
+        transparent 32%,
+        rgba(255, 255, 255, 0.55) 50%,
+        transparent 68%
+    );
+    transform: translateX(-130%);
+    animation: kilau 1.4s ease-out 0.7s forwards;
+    pointer-events: none;
+}
+
+.banner h1 {
+    animation: naik 0.7s var(--ease-keluar) 0.25s backwards;
+}
+
+.banner p {
+    animation: naik 0.7s var(--ease-keluar) 0.38s backwards;
+}
+
+/* Kartu statistik */
+.stat {
+    animation: pantul 0.6s var(--ease-keluar) backwards;
+    transition: transform 0.3s var(--ease-keluar), box-shadow 0.3s ease;
+}
+
+.stat:nth-child(1) { animation-delay: 0.30s; }
+.stat:nth-child(2) { animation-delay: 0.40s; }
+.stat:nth-child(3) { animation-delay: 0.50s; }
+.stat:nth-child(4) { animation-delay: 0.60s; }
+
+.stat:hover {
+    transform: translateY(-7px) scale(1.03);
+    box-shadow: 0 16px 28px rgba(30, 30, 80, 0.18);
+}
+
+.stat strong {
+    display: inline-block;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Menu utama */
+.menu-link {
+    position: relative;
+    overflow: hidden;
+    animation: masukKiri 0.6s var(--ease-keluar) backwards;
+    transition: background-color 0.2s ease, transform 0.3s var(--ease-keluar),
+        box-shadow 0.3s ease;
+}
+
+.menu-link:nth-child(1) { animation-delay: 0.45s; }
+.menu-link:nth-child(2) { animation-delay: 0.55s; }
+.menu-link:nth-child(3) { animation-delay: 0.65s; }
+.menu-link:nth-child(4) { animation-delay: 0.75s; }
+
+.menu-link::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        105deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.22) 50%,
+        transparent 70%
+    );
+    transform: translateX(-130%);
+    pointer-events: none;
+}
+
+.menu-link:hover {
+    transform: translateX(8px);
+    box-shadow: 0 12px 24px var(--glow-biru);
+}
+
+.menu-link:hover::before {
+    animation: kilau 0.8s ease;
+}
+
+.menu-link:active {
+    transform: translateX(4px) scale(0.99);
+}
+
+.menu-link svg {
+    transition: transform 0.35s var(--ease-pantul);
+}
+
+.menu-link:nth-child(odd):hover svg {
+    transform: rotate(90deg) scale(1.15);
+}
+
+.menu-link:nth-child(even):hover svg {
+    transform: scale(1.18);
+}
+
+/* Kalender */
+.calendar {
+    animation: masukKanan 0.7s var(--ease-keluar) 0.5s backwards;
+}
+
+.cal-nav {
+    transition: background-color 0.2s ease, transform 0.2s var(--ease-pantul);
+}
+
+.cal-nav:hover {
+    transform: scale(1.2);
+}
+
+.cal-nav:active {
+    transform: scale(0.9);
+}
+
+.cal-title {
+    animation: fadeIn 0.4s ease;
+}
+
+/* Tanggal muncul bergelombang per kolom setiap kali bulan berganti */
+.cal-day,
+.cal-dow {
+    animation: muncul 0.35s var(--ease-keluar) backwards;
+}
+
+.cal-grid > :nth-child(7n + 2) { animation-delay: 0.03s; }
+.cal-grid > :nth-child(7n + 3) { animation-delay: 0.06s; }
+.cal-grid > :nth-child(7n + 4) { animation-delay: 0.09s; }
+.cal-grid > :nth-child(7n + 5) { animation-delay: 0.12s; }
+.cal-grid > :nth-child(7n + 6) { animation-delay: 0.15s; }
+.cal-grid > :nth-child(7n + 7) { animation-delay: 0.18s; }
+
+.cal-day {
+    transition: transform 0.2s var(--ease-pantul), background-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.cal-day.has-task:hover {
+    transform: scale(1.14);
+}
+
+.cal-day.today:not(.selected) {
+    animation: muncul 0.35s var(--ease-keluar) backwards,
+        denyut 2.2s ease-out 1s infinite;
+}
+
+.cal-detail > * {
+    animation: naik 0.35s var(--ease-keluar);
+}
+
+.footer,
+.dashboard-footer {
+    animation: fadeIn 0.8s ease 0.9s backwards;
+}
+
+/* ==========================================================
+   HALAMAN MATA KULIAH & TUGAS
+   ========================================================== */
+.judul-baris,
+.daftar-kepala {
+    animation: turun 0.6s var(--ease-keluar) backwards;
+}
+
+.link-kembali {
+    display: inline-block;
+    transition: transform 0.25s var(--ease-keluar), color 0.2s ease;
+}
+
+.link-kembali:hover {
+    transform: translateX(-6px);
+}
+
+.kartu-ungu {
+    animation: naik 0.7s var(--ease-keluar) 0.1s backwards;
+}
+
+.kartu-ungu > :is(label, .kolom, .pilihan, .tombol-biru),
+.kartu-ungu .isi > * {
+    animation: naik 0.55s var(--ease-keluar) backwards;
+    animation-delay: calc(0.2s + var(--n, 0) * 0.06s);
+}
+
+/* Langkah 1 -> 2 pada formulir tugas */
+.langkah:not([hidden]) {
+    animation: masukKanan 0.45s var(--ease-keluar);
+}
+
+.kolom {
+    transition: outline-color 0.2s ease, box-shadow 0.25s ease,
+        transform 0.2s ease;
+}
+
+.kolom:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+}
+
+.tombol-biru {
+    position: relative;
+    overflow: hidden;
+    transition: background-color 0.2s ease, transform 0.25s var(--ease-keluar),
+        box-shadow 0.25s ease;
+}
+
+.tombol-biru::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        105deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.25) 50%,
+        transparent 70%
+    );
+    transform: translateX(-130%);
+    pointer-events: none;
+}
+
+.tombol-biru:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px var(--glow-biru);
+}
+
+.tombol-biru:hover::before {
+    animation: kilau 0.8s ease;
+}
+
+.tombol-biru:active {
+    transform: translateY(0) scale(0.99);
+}
+
+/* Pesan galat */
+.peringatan.galat {
+    animation: getar 0.55s ease-in-out 0.1s;
+}
+
+/* Halaman sukses */
+.kartu-sukses {
+    animation: pantul 0.65s var(--ease-keluar) 0.1s backwards;
+}
+
+.ikon-sukses path:first-child {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pantul 0.7s var(--ease-pantul) 0.45s backwards;
+}
+
+.ikon-sukses path:last-child {
+    stroke-dasharray: 16;
+    animation: gambarCentang 0.5s ease-out 0.85s backwards;
+}
+
+.aksi-bawah {
+    animation: naik 0.6s var(--ease-keluar) 0.5s backwards;
+}
+
+/* Jendela hapus berhasil */
+.tirai {
+    animation: fadeIn 0.3s ease;
+}
+
+.jendela {
+    animation: pantul 0.5s var(--ease-keluar) 0.05s backwards;
+}
+
+/* Tabel daftar */
+.tabel-daftar tbody tr {
+    animation: naik 0.5s var(--ease-keluar) backwards;
+    animation-delay: calc(0.15s + var(--i, 0) * 0.06s);
+}
+
+.tabel-daftar thead {
+    animation: fadeIn 0.5s ease 0.1s backwards;
+}
+
+.link-aksi {
+    transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.link-aksi:hover {
+    opacity: 0.75;
+}
+
+@media (hover: hover) and (min-width: 641px) {
+    .tabel-daftar tbody tr {
+        transition: background-color 0.25s ease;
+    }
+
+    .tabel-daftar tbody tr:hover {
+        background: rgba(123, 134, 238, 0.12);
+    }
+}
+
+@media (max-width: 640px) {
+    .tabel-daftar tr {
+        transition: transform 0.25s var(--ease-keluar);
+    }
+
+    .tabel-daftar tr:active {
+        transform: scale(0.985);
+    }
+}
+
+/* ==========================================================
+   HUBUNGKAN TELEGRAM
+   ========================================================== */
+.telegram-page h1 {
+    animation: turun 0.7s var(--ease-keluar) 0.1s backwards;
+}
+
+.telegram-actions > * {
+    animation: naik 0.6s var(--ease-keluar) backwards;
+}
+
+.telegram-actions > :nth-child(1) { animation-delay: 0.35s; }
+.telegram-actions > :nth-child(2) { animation-delay: 0.5s; }
+
+.btn-blue {
+    position: relative;
+    overflow: hidden;
+    transition: background-color 0.2s ease, transform 0.25s var(--ease-keluar),
+        box-shadow 0.25s ease;
+}
+
+.btn-blue::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        105deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.25) 50%,
+        transparent 70%
+    );
+    transform: translateX(-130%);
+    pointer-events: none;
+}
+
+.btn-blue:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px var(--glow-biru);
+}
+
+.btn-blue:hover::before {
+    animation: kilau 0.8s ease;
+}
+
+.btn-blue:active {
+    transform: translateY(0) scale(0.99);
+}
+
+.code-block {
+    animation: pantul 0.6s var(--ease-keluar) 0.15s backwards;
+}
+
+.code-box {
+    animation: cahaya 2.8s ease-in-out 1s infinite;
+}
+
+/* ==========================================================
+   Nomor urut untuk jeda animasi bertahap (stagger)
+   ========================================================== */
+.auth-form > :nth-child(1),  .kartu-ungu > :nth-child(1),  .kartu-ungu .isi > :nth-child(1)  { --n: 0; }
+.auth-form > :nth-child(2),  .kartu-ungu > :nth-child(2),  .kartu-ungu .isi > :nth-child(2)  { --n: 1; }
+.auth-form > :nth-child(3),  .kartu-ungu > :nth-child(3),  .kartu-ungu .isi > :nth-child(3)  { --n: 2; }
+.auth-form > :nth-child(4),  .kartu-ungu > :nth-child(4),  .kartu-ungu .isi > :nth-child(4)  { --n: 3; }
+.auth-form > :nth-child(5),  .kartu-ungu > :nth-child(5),  .kartu-ungu .isi > :nth-child(5)  { --n: 4; }
+.auth-form > :nth-child(6),  .kartu-ungu > :nth-child(6),  .kartu-ungu .isi > :nth-child(6)  { --n: 5; }
+.auth-form > :nth-child(7),  .kartu-ungu > :nth-child(7),  .kartu-ungu .isi > :nth-child(7)  { --n: 6; }
+.auth-form > :nth-child(8),  .kartu-ungu > :nth-child(8),  .kartu-ungu .isi > :nth-child(8)  { --n: 7; }
+.auth-form > :nth-child(9),  .kartu-ungu > :nth-child(9),  .kartu-ungu .isi > :nth-child(9)  { --n: 8; }
+.auth-form > :nth-child(10), .kartu-ungu > :nth-child(10), .kartu-ungu .isi > :nth-child(10) { --n: 9; }
+.auth-form > :nth-child(n + 11), .kartu-ungu > :nth-child(n + 11), .kartu-ungu .isi > :nth-child(n + 11) { --n: 10; }
+
+/* ==========================================================
+   Hormati pengaturan "kurangi gerakan" pada perangkat
+   ========================================================== */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

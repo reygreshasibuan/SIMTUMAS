@@ -1,0 +1,46 @@
+/* ===== SIMTUMAS - Hubungkan Telegram =====
+   Laptop: > 1024px | Tablet: 641-1024px | Handphone: <= 640px */
+:root{
+  --bg:#ffffff; --text:#000000; --btn:#2006ab; --btn-hover:#3a22c8; --box:#d9d9d9;
+  --font-head:'Comfortaa','Poppins',system-ui,sans-serif;
+  --font-body:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+:root[data-theme="dark"]{--bg:#181a2a;--text:#eceefc;--box:#2b2e46}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);min-height:100vh}
+:focus-visible{outline:3px solid #ffb703;outline-offset:3px}
+
+.telegram-page{width:100%;max-width:1000px;margin:0 auto;padding:190px 24px 48px;text-align:center}
+.telegram-page h1{font-family:var(--font-head);font-weight:500;font-size:3rem;line-height:1.2;margin-bottom:96px;white-space:nowrap}
+
+.telegram-actions{width:100%;max-width:558px;margin:0 auto;display:flex;flex-direction:column;gap:43px}
+.btn-blue{display:flex;align-items:center;justify-content:center;width:100%;height:68px;background:var(--btn);color:#fff;border:0;font:inherit;font-size:1.5rem;text-decoration:none;cursor:pointer;transition:background .15s}
+.btn-blue:hover{background:var(--btn-hover)}
+.telegram-actions form{display:block}
+
+/* Tampilan setelah kode dibuat */
+.code-block{width:100%;max-width:558px;margin:-30px auto 0}
+.code-label{font-weight:700;font-size:1.4rem;margin-bottom:12px}
+.code-box{width:100%;max-width:489px;height:54px;margin:0 auto;background:var(--box);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:600;letter-spacing:.2em;user-select:all;overflow:hidden}
+.code-note{font-size:1.4rem;margin-top:14px}
+.code-block + .telegram-actions{margin-top:40px}
+
+/* Tablet */
+@media (max-width:1024px){
+  .telegram-page{padding-top:120px}
+  .telegram-page h1{font-size:min(2.75rem,calc((100vw - 48px) / 15.5));margin-bottom:72px}
+  .code-block{margin-top:-20px}
+}
+
+/* Handphone */
+@media (max-width:640px){
+  .telegram-page{padding:64px 18px 32px}
+  .telegram-page h1{font-size:1.75rem;margin-bottom:44px;white-space:normal;text-wrap:balance}
+  .telegram-actions{gap:20px}
+  .btn-blue{height:58px;font-size:1.15rem}
+  .code-block{margin-top:-10px}
+  .code-label,.code-note{font-size:1.05rem}
+  .code-box{height:50px;font-size:1.25rem;letter-spacing:.15em}
+  .code-block + .telegram-actions{margin-top:28px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
